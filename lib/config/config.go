@@ -21,7 +21,7 @@ type Action struct {
 	Temperature     *float64 `yaml:"temperature,omitempty"`
 	MaxTokens       *int     `yaml:"max_tokens,omitempty"`
 	TopP            *float64 `yaml:"top_p,omitempty"`
-	ReasoningEffort *float64 `yaml:"reasoning_effort,omitempty"`
+	ReasoningEffort *string `yaml:"reasoning_effort,omitempty"`
 }
 
 func Load(path string) (*Config, error) {

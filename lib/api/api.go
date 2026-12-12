@@ -76,7 +76,7 @@ type apiRequest struct {
 func NewRouterClient(apiKey string) *RouterClient {
 	return &RouterClient{
 		apiKey:  apiKey,
-		baseURL: "https://api.groq.com/openai/v1",
+		baseURL: "https://api.router.one/v1",
 		httpClient: &http.Client{
 			Timeout: 60 * time.Second,
 		},
@@ -172,10 +172,10 @@ func (c *RouterClient) doRequest(ctx context.Context, req apiRequest) (string, e
 
 	httpReq.Header.Set("Authorization", "Bearer "+c.apiKey)
 	httpReq.Header.Set("Content-Type", "application/json")
-	httpReq.Header.Set("HTTP-Referer", "https://github.com/yourusername/ai-assistant") // опционально
-	httpReq.Header.Set("X-Title", "AI Assistant")                                      // опционально
+	// httpReq.Header.Set("HTTP-Referer", "https://github.com/ddidwyll/litl")
+	// httpReq.Header.Set("X-Title", "LITL")
 
-	log.Printf("Sending request to Router (model: %s, messages: %d)", req.Model, len(req.Messages))
+	log.Printf("Sending request to Router (model: %s, baseURL: %s, messages: %d)", req.Model, c.baseURL, len(req.Messages))
 
 	resp, err := c.httpClient.Do(httpReq)
 	if err != nil {
