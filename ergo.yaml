@@ -1,0 +1,60 @@
+node:
+    name: LITL
+    module: github.com/ddidwyll/litl
+    host: localhost
+    network:
+        tls: false
+        cookie: ""
+    loggers:
+        - colored
+    apps:
+        - name: Llm
+          mode: transient
+          children:
+            - sup: LlmSup
+              type: one_for_one
+              strategy: transient
+              intensity: 2
+              period: 5
+              children:
+                - actor: LlmProducer
+                - actor: LlmGateway
+        - name: Config
+          mode: transient
+          children:
+            - sup: ConfigSup
+              type: one_for_one
+              strategy: transient
+              intensity: 2
+              period: 5
+              children:
+                - actor: ConfigProducer
+                - actor: ConfigManager
+        - name: Web
+          mode: transient
+          children:
+            - sup: WebSup
+              type: one_for_one
+              strategy: transient
+              intensity: 2
+              period: 5
+              children:
+                - actor: WebProducer
+                - actor: WebPool
+                  pool: true
+                - actor: WebFeed
+                - actor: WebServer
+        - name: App
+          mode: transient
+          children:
+            - sup: Sup
+              type: one_for_one
+              strategy: transient
+              intensity: 2
+              period: 5
+              children:
+                - actor: Controller
+                - actor: Router
+        - observer
+    processes: []
+    messages: []
