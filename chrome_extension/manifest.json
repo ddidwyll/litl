@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "LITL",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost:4243/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.telegram.org/*",
+        "*://*.whatsapp.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "trigger-litl-test": {
+      "suggested_key": {
+        "default": "Alt+Shift+1"
+      },
+      "description": "Сгенерировать ответ через LLM"
+    }
+  }
+}
+
