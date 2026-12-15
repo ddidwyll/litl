@@ -21,8 +21,6 @@ func (ww *WebPoolWorker) HandlePost(_ gen.PID, w respWriter, r *httpReq) error {
 		return nil
 	}
 
-	ww.Log().Info("dialog: %v", req.Dialog)
-
 	if err := ww.sendEvent(req); err != nil {
 		http.Error(w, "Unexpected internal error", http.StatusBadRequest)
 		return fmt.Errorf("[WebPoolWorker] failed to send request: %s", err)
