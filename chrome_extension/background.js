@@ -3,7 +3,7 @@ import { SITES_CONFIG } from './config.js'
 let sourceTabId = null
 let eventSource = null
 
-let ID = crypto.randomUUID()
+const ID = crypto.randomUUID()
 
 function connectSSE() {
   if (eventSource) {
